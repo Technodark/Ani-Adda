@@ -1,0 +1,20 @@
+{
+  "name": "ani-adda",
+  "version": "1.0.0",
+  "description": "Ani Adda - Indian regional dubbed anime streaming platform featuring persistent SQLite backend for users, watchlists, settings, and regional dubs.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "server": "node server.js"
+  },
+  "keywords": [
+    "anime",
+    "desidubanime",
+    "hindi-dubbed-anime",
+    "streaming",
+    "video-player"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}

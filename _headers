@@ -1,0 +1,9 @@
+# Netlify Custom Response Headers for Ani Adda
+
+/*
+  X-Content-Type-Options: nosniff
+
+/.netlify/functions/stream/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  Access-Control-Allow-Headers: *

@@ -1,0 +1,12 @@
+# Netlify Redirects for Ani Adda
+
+# Filemoon HLS proxy routes (all handled by stream.js function)
+/api/stream/filemoon/:fileId  /.netlify/functions/stream/:fileId  200
+/api/stream/proxy             /.netlify/functions/stream/proxy    200
+/api/stream/seg               /.netlify/functions/stream/seg      200
+
+# Netlify Functions API
+/api/*  /.netlify/functions/api/:splat  200
+
+# SPA fallback
+/*  /index.html  200

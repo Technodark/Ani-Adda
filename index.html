@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ani Adda - Watch Indian Regional Dubbed Anime Online</title>
+  <meta name="description" content="Ani Adda - Watch high-quality Japanese anime dubbed in Indian regional languages (Hindi, Telugu, Tamil, Malayalam, Bengali, Multi-Audio) online for free.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2720%27%20fill%3D%27%2300a8e8%27%2F%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2768%25%27%20font-size%3D%2760%27%20font-weight%3D%27900%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%3EA%3C%2Ftext%3E%3C%2Fsvg%3E">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Hls.js for Cloudflare R2 / HLS Adaptive Bitrate Streaming -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-content">
+      <div class="nav-left">
+        <!-- Hamburger Menu Button -->
+        <button class="hamburger-btn" id="hamburgerBtn" title="Toggle Navigation Drawer" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="#" class="logo" id="logoBtn">
+          <div class="logo-icon">A</div>
+          <div class="logo-text">
+            <span class="logo-main">ANI <span>ADDA</span></span>
+            <span class="logo-sub">Regional Dubs</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="nav-links">
+          <a href="#" class="nav-link active" data-filter="all"><i class="fa-solid fa-house"></i> Home</a>
+          <a href="#" class="nav-link" data-filter="movie"><i class="fa-solid fa-film"></i> Movies</a>
+          <a href="#" class="nav-link" data-filter="tv"><i class="fa-solid fa-tv"></i> TV Series</a>
+          <a href="#" class="nav-link" data-filter="hindi"><i class="fa-solid fa-language"></i> Hindi Dubs</a>
+          <a href="#" class="nav-link" data-filter="popular"><i class="fa-solid fa-fire"></i> Popular</a>
+        </nav>
+      </div>
+
+      <!-- Center Search Bar with Instant Autocomplete Dropdown -->
+      <div class="nav-search-container">
+        <div class="nav-search-box">
+          <label for="navSearchInput" class="visually-hidden">Search anime</label>
+          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+          <input type="text" id="navSearchInput" placeholder="Search anime... (e.g. Solo Leveling)" autocomplete="off" aria-label="Search anime" aria-autocomplete="list" aria-controls="searchDropdown">
+          <button class="search-filter-btn" id="searchFilterBtn">FILTER</button>
+        </div>
+        <!-- Search Results Dropdown -->
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+
+      <!-- Right Actions: Random, Watchlist, Login & User Profile -->
+      <div class="nav-right">
+        <!-- Mobile Search Toggle Button -->
+        <button class="icon-action-btn mobile-search-toggle" id="mobileSearchToggleBtn" title="Search anime" aria-label="Search anime">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Random Anime Button (Desktop) -->
+        <button class="icon-action-btn desktop-only" id="randomAnimeBtn" title="Random Anime">
+          <i class="fa-solid fa-dice"></i>
+        </button>
+
+        <!-- Watchlist Button with Badge Counter -->
+        <button class="icon-action-btn" id="watchlistBtn" title="My Watchlist" aria-label="My Watchlist">
+          <i class="fa-regular fa-bookmark"></i>
+          <span class="badge-count" id="watchlistCount">0</span>
+        </button>
+
+        <!-- Unauthenticated: Login Button -->
+        <button class="btn-login" id="loginBtn" aria-label="User Login / Profile">
+          <i class="fa-regular fa-user"></i>
+          <span class="login-text">Login</span>
+        </button>
+
+        <!-- Authenticated: User Profile Menu (Displayed after login / register) -->
+        <div class="user-menu-container" id="userMenuContainer" style="display: none;">
+        <button class="user-profile-btn" id="userProfileBtn" title="User Menu" aria-haspopup="menu" aria-expanded="false">
+            <div class="user-avatar-badge" id="navAvatarBadge">O</div>
+            <span class="user-name-text" id="navUserName">Otaku</span>
+            <i class="fa-solid fa-chevron-down" id="navMenuChevron" style="font-size: 0.7rem; color: var(--text-secondary); transition: transform 0.2s;"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <div class="user-dropdown-header">
+              <div class="user-avatar-badge large" id="dropdownAvatarLarge">O</div>
+              <div class="user-header-info">
+                <div class="user-display-name" id="dropdownUserName">Otaku</div>
+                <div class="user-display-email" id="dropdownUserEmail">otaku@aniadda.me</div>
+                <span class="user-vip-pill"><i class="fa-solid fa-crown"></i> VIP Member</span>
+              </div>
+            </div>
+
+            <div class="user-dropdown-divider"></div>
+
+            <ul class="user-dropdown-list" role="menu">
+              <li role="none">
+                <div class="user-dropdown-item" id="menuUserProfile" role="menuitem" tabindex="0">
+                  <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                  <span>User Profile</span>
+                </div>
+              </li>
+              <li role="none">
+                <div class="user-dropdown-item" id="menuManageProfile" role="menuitem" tabindex="0">
+                  <i class="fa-solid fa-user-gear" aria-hidden="true"></i>
+                  <span>Manage Profile</span>
+                </div>
+              </li>
+              <li role="none">
+                <div class="user-dropdown-item" id="menuSettings" role="menuitem" tabindex="0">
+                  <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                  <span>Settings</span>
+                </div>
+              </li>
+              <li role="none">
+                <div class="user-dropdown-item" id="menuAllUsers" role="menuitem" tabindex="0">
+                  <i class="fa-solid fa-database" style="color: #10b981;" aria-hidden="true"></i>
+                  <span>All Users Database</span>
+                </div>
+              </li>
+              <li role="separator" aria-hidden="true" class="user-dropdown-divider"></li>
+              <li role="none">
+                <div class="user-dropdown-item logout" id="menuLogout" role="menuitem" tabindex="0">
+                  <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                  <span>Logout</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Mobile Menu / Drawer Toggle Button -->
+        <button class="icon-action-btn mobile-drawer-btn" id="mobileDrawerBtn" title="Menu" aria-label="Open Navigation Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-Width Mobile Search Bar (Collapsible / Dropdown) -->
+    <div class="mobile-search-bar" id="mobileSearchBar">
+      <div class="container mobile-search-inner">
+        <div class="nav-search-box mobile-search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+          <input type="text" id="mobileSearchInput" placeholder="Search anime... (e.g. Solo Leveling)" autocomplete="off" aria-label="Search anime">
+          <button class="mobile-search-close" id="mobileSearchCloseBtn" aria-label="Close Search">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="search-dropdown mobile-search-dropdown" id="mobileSearchDropdown"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== LEFT NAVIGATION DRAWER ==================== -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div class="logo">
+        <div class="logo-icon">A</div>
+        <div class="logo-text">
+          <span class="logo-main">ANI <span>ADDA</span></span>
+          <span class="logo-sub">Regional Hub</span>
+        </div>
+      </div>
+      <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close Drawer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="drawer-content">
+      <!-- Quick Drawer Search -->
+      <div class="nav-search-box" style="margin-bottom: 1.25rem;">
+        <label for="drawerSearchInput" class="visually-hidden">Search anime</label>
+        <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+        <input type="text" id="drawerSearchInput" placeholder="Search dubs..." aria-label="Search anime in drawer">
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="drawer-section-title">Main Navigation</div>
+      <ul class="drawer-nav-list">
+        <li class="drawer-nav-item"><a href="#" data-filter="all"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li class="drawer-nav-item"><a href="#" data-filter="movie"><i class="fa-solid fa-film"></i> Movies <span class="drawer-badge">HD</span></a></li>
+        <li class="drawer-nav-item"><a href="#" data-filter="tv"><i class="fa-solid fa-tv"></i> TV Series <span class="drawer-badge">Series</span></a></li>
+        <li class="drawer-nav-item"><a href="#" data-filter="popular"><i class="fa-solid fa-fire"></i> Most Popular <span class="drawer-badge">Hot</span></a></li>
+        <li class="drawer-nav-item"><a href="#" data-filter="completed"><i class="fa-solid fa-circle-check"></i> Completed <span class="drawer-badge">All</span></a></li>
+      </ul>
+
+      <!-- Regional Dubs Section -->
+      <div class="drawer-section-title">Regional Dubs (Indian Languages)</div>
+      <div class="dub-tag-grid" id="drawerDubGrid">
+        <!-- Generated from REGIONAL_LANGUAGES in data.js -->
+      </div>
+
+      <!-- Genres Section -->
+      <div class="drawer-section-title">Genres</div>
+      <div class="dub-tag-grid" id="drawerGenreGrid">
+        <!-- Generated from GENRES_LIST in data.js -->
+      </div>
+
+      <!-- Community Callout in Drawer -->
+      <div class="drawer-telegram">
+        <h4><i class="fa-brands fa-telegram"></i> Telegram Channel</h4>
+        <p>Get instant updates &amp; episode links directly on Telegram</p>
+        <a href="https://t.me" target="_blank" rel="noreferrer" class="drawer-telegram-btn">
+          Join 45,000+ Members
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== HERO SPOTLIGHT CAROUSEL ==================== -->
+  <section class="hero-spotlight" id="heroSpotlight" aria-label="Featured anime spotlight carousel">
+    <!-- Spotlight slides will be rendered here dynamically -->
+    
+    <!-- Navigation Arrows -->
+    <div class="carousel-nav-arrows">
+      <button class="carousel-arrow" id="heroPrevBtn" aria-label="Previous Spotlight"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="carousel-arrow" id="heroNextBtn" aria-label="Next Spotlight"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Dots -->
+    <div class="carousel-dots" id="heroDots"></div>
+  </section>
+
+  <!-- ==================== TOP 10 RANKED MARQUEE ==================== -->
+  <section class="top-ranked-section container" aria-label="Top 10 ranked anime">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <div class="section-title-bar"></div>
+        <h2 class="section-title">Top 10 Ranked Anime</h2>
+      </div>
+      <a href="#" class="section-view-all" data-filter="popular">View All <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="top10-carousel-track" id="top10Track">
+      <!-- Generated dynamically -->
+    </div>
+  </section>
+
+  <!-- ==================== TELEGRAM COMMUNITY CALLOUT ==================== -->
+  <div class="container">
+    <div class="community-callout-banner">
+      <div class="community-callout-left">
+        <div class="community-icon-box">
+          <i class="fa-brands fa-telegram"></i>
+        </div>
+        <div class="community-text">
+          <h3>Share the Anime Love! Join Ani Adda on Telegram</h3>
+          <p>Get daily Hindi, Tamil &amp; Telugu dub releases, schedule updates &amp; download mirrors.</p>
+        </div>
+      </div>
+      <a href="https://t.me" target="_blank" rel="noreferrer" class="community-btn">
+        <i class="fa-brands fa-telegram"></i> Join Telegram Channel
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT (GRID + SIDEBAR) ==================== -->
+  <main class="container main-layout">
+    <!-- Left Column: Filter Tabs, Anime Grids, Ranked Lists -->
+    <div class="content-column">
+      <!-- Section Header with Filter Pills -->
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <div class="section-title-bar"></div>
+          <h2 class="section-title" id="gridSectionTitle">Latest Dubbed Episodes</h2>
+        </div>
+      </div>
+
+      <!-- Quick Filter Tab Bar -->
+      <div class="filter-tab-bar" id="filterTabBar">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="hindi">Hindi Dubbed</button>
+        <button class="filter-tab" data-filter="tamil">Tamil Dubbed</button>
+        <button class="filter-tab" data-filter="telugu">Telugu Dubbed</button>
+        <button class="filter-tab" data-filter="multi">Multi-Audio</button>
+        <button class="filter-tab" data-filter="movie">Movies</button>
+        <button class="filter-tab" data-filter="airing">Airing</button>
+        <button class="filter-tab" data-filter="completed">Completed</button>
+      </div>
+
+      <!-- Main Anime Cards Grid -->
+      <div class="anime-grid" id="animeGrid">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Latest Movies Section -->
+      <div class="section-header" style="margin-top: 3.5rem;">
+        <div class="section-title-wrap">
+          <div class="section-title-bar" style="background: #ef4444;"></div>
+          <h2 class="section-title">Latest Anime Movies (Hindi Dubbed)</h2>
+        </div>
+        <a href="#" class="section-view-all" data-filter="movie">View All Movies <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="anime-grid" id="moviesGrid">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Three-Column Ranked Section (Top Airing, Most Popular, Completed Series) -->
+      <div class="three-column-grid">
+        <!-- Top Airing -->
+        <div class="ranked-column-box">
+          <div class="column-header">
+            <h3 class="column-title"><i class="fa-solid fa-tower-broadcast" style="color: #10b981;"></i> Top Airing</h3>
+            <span class="meta-pill status">Live</span>
+          </div>
+          <div class="column-list" id="topAiringList"></div>
+        </div>
+
+        <!-- Most Popular -->
+        <div class="ranked-column-box">
+          <div class="column-header">
+            <h3 class="column-title"><i class="fa-solid fa-fire" style="color: #f97316;"></i> Most Popular</h3>
+            <span class="meta-pill dub">Hot</span>
+          </div>
+          <div class="column-list" id="mostPopularList"></div>
+        </div>
+
+        <!-- Completed Series -->
+        <div class="ranked-column-box">
+          <div class="column-header">
+            <h3 class="column-title"><i class="fa-solid fa-circle-check" style="color: #ef4444;"></i> Completed</h3>
+            <span class="meta-pill" style="background: rgba(239, 68, 68, 0.2); color: #ef4444;">All Eps</span>
+          </div>
+          <div class="column-list" id="completedSeriesList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar Column (Desktop) -->
+    <aside class="sidebar-column">
+      <!-- Top 10 Widget with Tabs -->
+      <div class="sidebar-box">
+        <h3 class="sidebar-title"><i class="fa-solid fa-ranking-star" style="color: var(--accent-cyan);"></i> Top 10 Today</h3>
+        <div id="sidebarTop10List">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+
+      <!-- Regional Dubs Widget -->
+      <div class="sidebar-box">
+        <h3 class="sidebar-title"><i class="fa-solid fa-language" style="color: #f97316;"></i> Regional Languages</h3>
+        <div class="lang-badge-row" id="sidebarLangRow">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+
+      <!-- Popular Genres Widget -->
+      <div class="sidebar-box">
+        <h3 class="sidebar-title"><i class="fa-solid fa-tags" style="color: #10b981;"></i> Popular Genres</h3>
+        <div class="lang-badge-row" id="sidebarGenreRow">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ==================== A-Z DIRECTORY SECTION ==================== -->
+  <section class="container az-section" aria-label="A-Z anime directory">
+    <h3 class="az-title"><i class="fa-solid fa-font"></i> A-Z List Anime Directory</h3>
+    <div class="az-list" id="azListBar">
+      <!-- Buttons for All, #, 0-9, A-Z generated by app.js -->
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-about">
+          <div class="logo">
+            <div class="logo-icon">A</div>
+            <div class="logo-text">
+              <span class="logo-main">ANI <span>ADDA</span></span>
+              <span class="logo-sub">Regional Dubs</span>
+            </div>
+          </div>
+          <p>
+            Ani Adda is the premier online platform dedicated to providing Japanese anime dubbed in Indian regional languages including Hindi, Tamil, Telugu, Malayalam, and Bengali with crisp HD quality and fast streaming servers.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="#" data-filter="all">Home</a></li>
+            <li><a href="#" data-filter="movie">Anime Movies</a></li>
+            <li><a href="#" data-filter="tv">TV Series</a></li>
+            <li><a href="#" data-filter="popular">Most Popular</a></li>
+            <li><a href="#" data-filter="completed">Completed Anime</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Community &amp; Legal</h4>
+          <ul class="footer-links-list">
+            <li><a href="https://t.me" target="_blank" rel="noreferrer"><i class="fa-brands fa-telegram"></i> Telegram Channel</a></li>
+            <li><a href="#" id="dmcaNoticeBtn">DMCA Notice</a></li>
+            <li><a href="#" id="privacyPolicyBtn">Privacy Policy</a></li>
+            <li><a href="#" id="contactUsBtn">Contact &amp; Requests</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Disclaimer notice -->
+      <div class="footer-disclaimer">
+        <strong>Disclaimer:</strong> Ani Adda does not store any files or videos on its servers. All videos and media content are provided by non-affiliated third-party streaming services and storage hosts.
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom">
+        <div>Copyright &copy; 2023-2026 All Rights Reserved by AniAdda.me</div>
+        <div>Made with <i class="fa-solid fa-heart" style="color: #ef4444;"></i> for Indian Anime Fans</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ANIME DETAIL MODAL ==================== -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="detail-modal">
+      <button class="modal-close-btn" id="detailModalCloseBtn" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Banner -->
+      <div class="detail-hero-banner">
+        <img id="modalBannerImg" data-src="" alt="Anime backdrop banner">
+        <div class="detail-hero-gradient"></div>
+      </div>
+
+      <!-- Body -->
+      <div class="detail-body">
+        <div class="detail-header-flex">
+          <img id="modalPosterImg" class="detail-poster-img" data-src="" alt="Anime poster">
+          <div class="detail-meta-info">
+            <h2 class="detail-title" id="modalTitle">Anime Title</h2>
+            <div class="detail-jp-title" id="modalJpTitle">Japanese Title</div>
+
+            <div class="detail-pills-row" id="modalPillsRow"></div>
+
+            <p class="spotlight-synopsis" id="modalSynopsis" style="-webkit-line-clamp: 4;"></p>
+
+            <div class="detail-actions-row">
+              <button class="btn-watch-now" id="modalWatchNowBtn">
+                <i class="fa-solid fa-play"></i> Watch Episode 1
+              </button>
+              <button class="btn-detail" id="modalBookmarkBtn">
+                <i class="fa-regular fa-bookmark"></i> + Add to Watchlist
+              </button>
+              <button class="btn-detail" id="modalShareBtn">
+                <i class="fa-solid fa-share-nodes"></i> Share
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Navigation Tabs -->
+        <div class="detail-tab-nav" role="tablist" aria-label="Anime detail sections">
+          <button class="detail-tab-btn active" data-tab="episodes" role="tab" aria-selected="true" aria-controls="tabEpisodes" id="tabBtnEpisodes">Season &amp; Episodes</button>
+          <button class="detail-tab-btn" data-tab="downloads" role="tab" aria-selected="false" aria-controls="tabDownloads" id="tabBtnDownloads">Download Mirrors</button>
+          <button class="detail-tab-btn" data-tab="info" role="tab" aria-selected="false" aria-controls="tabInfo" id="tabBtnInfo">Anime Information</button>
+        </div>
+
+        <!-- Tab Content 1: Episodes -->
+        <div class="tab-pane active" id="tabEpisodes" role="tabpanel" aria-labelledby="tabBtnEpisodes">
+          <div class="episode-grid-container" id="modalEpisodeGrid"></div>
+        </div>
+
+        <!-- Tab Content 2: Downloads -->
+        <div class="tab-pane" id="tabDownloads" role="tabpanel" aria-labelledby="tabBtnDownloads" style="display: none;">
+          <div id="modalDownloadList"></div>
+        </div>
+
+        <!-- Tab Content 3: Information -->
+        <div class="tab-pane" id="tabInfo" role="tabpanel" aria-labelledby="tabBtnInfo" style="display: none;">
+          <div id="modalInfoContent" style="color: var(--text-secondary); line-height: 1.8;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CINEMA VIDEO PLAYER WATCH MODAL ==================== -->
+  <div class="watch-modal-overlay" id="watchModal">
+    <!-- Top bar -->
+    <div class="watch-topbar">
+      <div class="watch-title-info">
+        <button class="btn-back-to-site" id="watchBackBtn">
+          <i class="fa-solid fa-arrow-left"></i> <span>Back to Catalog</span>
+        </button>
+        <span style="color: var(--text-muted);">|</span>
+        <h4 id="watchAnimeTitle" style="color: #fff; font-size: 1rem; font-weight: 800;">Watching Solo Leveling</h4>
+        <span class="meta-pill" id="watchEpisodeBadge" style="background: var(--accent-cyan);">Ep. 1</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <a id="watchExternalLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="icon-action-btn" title="Open Filemoon Watch Page" style="width: auto; padding: 0 0.85rem; font-size: 0.78rem; font-weight: 700; gap: 0.45rem; display: none; color: var(--accent-cyan); border-color: var(--border-highlight);">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Filemoon Watch Page</span>
+        </a>
+        <a id="watchDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" class="icon-action-btn watch-dl-btn" title="Download Current Episode" style="width: auto; padding: 0 0.85rem; font-size: 0.78rem; font-weight: 700; gap: 0.45rem; display: inline-flex; color: #10b981; border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1);">
+          <i class="fa-solid fa-download"></i> <span>Download Ep</span>
+        </a>
+        <button class="icon-action-btn" id="watchBookmarkBtn" title="Bookmark">
+          <i class="fa-regular fa-bookmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cinema Layout -->
+    <div class="watch-cinema-container">
+      <!-- Player column -->
+      <div>
+        <div class="player-wrapper">
+          <div class="video-frame-container" id="videoFrameContainer" style="position: relative;">
+            <video id="mainVideoPlayer" controls controlslist="nodownload" preload="metadata" title="Anime episode video player">
+              <source id="videoSource" type="video/mp4">
+              Your browser does not support HTML5 video streaming.
+            </video>
+            <iframe id="mainEmbedPlayer" style="display: none; width: 100%; height: 100%; border: 0; overflow: hidden;" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="no-referrer-when-downgrade" loading="lazy" title="Anime episode player"></iframe>
+
+            <!-- In-Player Local File / Iframe Refusal Fallback Card -->
+            <div id="playerFallbackOverlay" style="display: none; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 15, 29, 0.90) 0%, rgba(10, 15, 29, 0.98) 100%); z-index: 10; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.5rem;">
+              <div style="width: 52px; height: 52px; border-radius: 50%; background: rgba(0, 168, 232, 0.15); border: 2px solid var(--accent-cyan); display: flex; align-items: center; justify-content: center; color: var(--accent-cyan); font-size: 1.4rem; margin-bottom: 0.85rem; box-shadow: 0 0 20px rgba(0, 168, 232, 0.35);">
+                <i class="fa-solid fa-play"></i>
+              </div>
+              <h3 style="color: #fff; font-size: 1.2rem; font-weight: 800; margin-bottom: 0.4rem;" id="playerFallbackTitle">Solo Leveling - Episode 1</h3>
+              <p style="color: #94a3b8; font-size: 0.82rem; max-width: min(460px, 100%); line-height: 1.5; margin-bottom: 1.25rem;" id="playerFallbackDesc">
+                Local file security blocks external embeds on <code>file://</code>. Use <strong>Direct HD Player</strong> to watch immediately inside this page, or open Filemoon directly.
+              </p>
+              <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; justify-content: center;">
+                <button type="button" id="playerBtnDirectPlay" class="btn-watch-now" style="padding: 0.65rem 1.15rem; font-size: 0.85rem; gap: 0.45rem;">
+                  <i class="fa-solid fa-play"></i> <span>Play In Direct HD Player</span>
+                </button>
+                <a id="playerBtnFilemoonPopout" href="#" target="_blank" rel="noopener noreferrer" class="btn-detail" style="padding: 0.65rem 1.15rem; font-size: 0.85rem; gap: 0.45rem; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2);">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Open Filemoon Stream</span>
+                </a>
+                <a id="playerBtnLocalhost" href="http://localhost:3000" target="_blank" class="btn-detail" style="padding: 0.65rem 1.15rem; font-size: 0.85rem; gap: 0.45rem; color: #10b981; border-color: rgba(16, 185, 129, 0.35);">
+                  <i class="fa-solid fa-globe"></i> <span>Open localhost:3000</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local file protocol tip banner -->
+        <div id="fileProtocolNotice" style="display: none; margin-top: 0.75rem; padding: 0.65rem 1rem; background: rgba(0, 168, 232, 0.08); border: 1px solid rgba(0, 168, 232, 0.25); border-radius: 8px; font-size: 0.82rem; color: #cbd5e1; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+          <div>
+            <i class="fa-solid fa-circle-info" style="color: var(--accent-cyan); margin-right: 0.4rem;"></i>
+            <span>Local file mode: Use <strong>Direct HD</strong> server for in-browser playback, or open <code>http://localhost:3000</code>.</span>
+          </div>
+          <a id="fileProtocolDirectBtn" href="#" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-weight: 700; white-space: nowrap; text-decoration: underline; display: inline-flex; align-items: center; gap: 0.35rem;">
+            Direct Filemoon Page <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i>
+          </a>
+        </div>
+
+        <!-- Server & Audio Switcher -->
+        <div class="server-switcher-box">
+          <!-- Audio Dub Selector -->
+          <div class="server-row">
+            <span class="server-label"><i class="fa-solid fa-headphones"></i> Audio:</span>
+            <div class="audio-lang-row" id="audioLangButtons">
+              <button class="audio-lang-btn active" data-lang="Hindi"><i class="fa-solid fa-check"></i> Hindi Dubbed</button>
+              <button class="audio-lang-btn" data-lang="Tamil">Tamil Dubbed</button>
+              <button class="audio-lang-btn" data-lang="Telugu">Telugu Dubbed</button>
+              <button class="audio-lang-btn" data-lang="Japanese">Japanese (Sub)</button>
+            </div>
+          </div>
+
+          <!-- Dub Servers -->
+          <div class="server-row">
+            <span class="server-label"><i class="fa-solid fa-server"></i> DUB Servers:</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="dubServerButtons">
+              <button class="server-btn active" data-server="direct"><i class="fa-solid fa-play"></i> Direct HD (In-Browser)</button>
+              <button class="server-btn" data-server="filemoon"><i class="fa-solid fa-film"></i> Filemoon HD (Embed)</button>
+              <button class="server-btn" data-server="sruby"><i class="fa-solid fa-bolt"></i> SRuby (Fast)</button>
+              <button class="server-btn" data-server="vidara"><i class="fa-solid fa-cloud"></i> Vidara (Mirror)</button>
+            </div>
+          </div>
+
+          <!-- Quality Selector (shown only when HLS is active) -->
+          <div class="server-row" id="qualityRow" style="display: none;">
+            <span class="server-label"><i class="fa-solid fa-gauge-high"></i> Quality:</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="qualityButtons">
+              <button class="server-btn active" data-quality="-1">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Auto
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub Servers -->
+          <div class="server-row">
+            <span class="server-label"><i class="fa-solid fa-closed-captioning"></i> SUB Servers:</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button class="server-btn" data-server="sub1">SubStream Alpha</button>
+              <button class="server-btn" data-server="sub2">SubStream Beta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Watch Episodes Sidebar -->
+      <aside class="watch-sidebar">
+        <div class="watch-sidebar-header">
+          <h4 style="font-weight: 800; font-size: 0.95rem;"><i class="fa-solid fa-list-ol"></i> Episodes List</h4>
+          <span style="font-size: 0.75rem; color: var(--text-secondary);" id="watchTotalEpisodesCount">6 Episodes</span>
+        </div>
+        <div class="watch-ep-list" id="watchEpisodeList"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== WATCHLIST MODAL ==================== -->
+  <div class="modal-overlay" id="watchlistModal">
+    <div class="detail-modal" style="max-width: 640px;">
+      <button class="modal-close-btn" id="watchlistCloseBtn" aria-label="Close Watchlist">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div style="padding: 2rem;">
+        <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem;"><i class="fa-solid fa-bookmark" style="color: var(--accent-cyan);"></i> My Anime Watchlist</h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1.5rem;">Anime titles saved in your personal library.</p>
+        <div id="watchlistItemsList" style="display: flex; flex-direction: column; gap: 0.85rem; max-height: 400px; overflow-y: auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== USER AUTH MODAL (LOGIN & CREATE ACCOUNT) ==================== -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="detail-modal" style="max-width: 460px;">
+      <button class="modal-close-btn" id="loginModalCloseBtn" aria-label="Close login">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div style="padding: 2.25rem 2rem;">
+        <!-- Logo -->
+        <div class="logo" style="justify-content: center; margin-bottom: 1.25rem;">
+          <div class="logo-icon">A</div>
+          <div class="logo-text">
+            <span class="logo-main">ANI <span>ADDA</span></span>
+            <span class="logo-sub">User Account</span>
+          </div>
+        </div>
+
+        <!-- Auth Navigation Tabs: Sign In / Create Account -->
+        <div class="auth-tab-nav" id="authTabNav">
+          <button type="button" class="auth-tab-btn active" id="authTabSignIn">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="authTabSignUp">Create Account</button>
+        </div>
+
+        <!-- 1. Sign In Form -->
+        <form id="loginForm" onsubmit="event.preventDefault(); window.handleUserLogin();">
+          <div class="form-group">
+            <label class="form-label" for="loginUsernameInput">Email or Username</label>
+            <input type="text" id="loginUsernameInput" class="form-input" required placeholder="Enter username or email" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPasswordInput">Password</label>
+            <input type="password" id="loginPasswordInput" class="form-input" required placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; font-size: 0.8rem; color: var(--text-secondary);">
+            <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+              <input type="checkbox" checked style="accent-color: var(--accent-cyan);"> Remember me
+            </label>
+            <a href="#" id="forgotPasswordLink" style="color: var(--accent-cyan); font-weight: 600;">Forgot Password?</a>
+          </div>
+          <button type="submit" class="btn-watch-now" style="width: 100%; justify-content: center;">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </button>
+          <div class="auth-switch-text">
+            Don't have an account? <span class="auth-switch-link" id="switchToSignUp">Create one now</span>
+          </div>
+        </form>
+
+        <!-- 2. Create Account Form (New Users) -->
+        <form id="registerForm" onsubmit="event.preventDefault(); window.handleUserRegister();" style="display: none;">
+          <div class="form-group">
+            <label class="form-label" for="registerUsernameInput">Choose Username</label>
+            <input type="text" id="registerUsernameInput" class="form-input" required placeholder="e.g. OtakuRider" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="registerEmailInput">Email Address</label>
+            <input type="email" id="registerEmailInput" class="form-input" required placeholder="name@example.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="registerPasswordInput">Password</label>
+            <input type="password" id="registerPasswordInput" class="form-input" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="registerLanguageSelect">Preferred Dub Language</label>
+            <select id="registerLanguageSelect" class="form-input" style="cursor: pointer;">
+              <option value="Hindi" selected>Hindi Dubbed (हिंदी)</option>
+              <option value="Telugu">Telugu Dubbed (తెలుగు)</option>
+              <option value="Tamil">Tamil Dubbed (தமிழ்)</option>
+              <option value="Malayalam">Malayalam Dubbed (മലയാളം)</option>
+              <option value="Bengali">Bengali Dubbed (বাংলা)</option>
+              <option value="Multi-Audio">Multi-Audio / English</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-watch-now" style="width: 100%; justify-content: center; background: #10b981;">
+            <i class="fa-solid fa-user-plus"></i> Create Account
+          </button>
+          <div class="auth-switch-text">
+            Already have an account? <span class="auth-switch-link" id="switchToSignIn">Sign In</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== USER PROFILE & SETTINGS MODAL ==================== -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="detail-modal" style="max-width: 620px;">
+      <button class="modal-close-btn" id="profileModalCloseBtn" aria-label="Close profile">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div style="padding: 2.25rem 2rem;">
+        <!-- Header -->
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+          <div class="user-avatar-badge large" id="modalProfileAvatar">O</div>
+          <div>
+            <h3 style="font-size: 1.35rem; font-weight: 800; color: #fff;" id="modalProfileTitle">User Profile</h3>
+            <div style="font-size: 0.82rem; color: var(--text-secondary);" id="modalProfileSubtitle">Manage your account preferences &amp; regional streaming settings</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="detail-tab-nav" style="margin-bottom: 1.5rem;">
+          <button type="button" class="detail-tab-btn active" id="tabBtnProfileOverview">User Profile</button>
+          <button type="button" class="detail-tab-btn" id="tabBtnProfileManage">Manage Profile</button>
+          <button type="button" class="detail-tab-btn" id="tabBtnProfileSettings">Settings</button>
+          <button type="button" class="detail-tab-btn" id="tabBtnProfileUsers"><i class="fa-solid fa-database"></i> All Users (DB)</button>
+        </div>
+
+        <!-- 1. Profile Overview Pane -->
+        <div id="paneProfileOverview">
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Membership Status</div>
+              <div style="font-size: 1.05rem; font-weight: 800; color: #f59e0b; margin-top: 0.25rem;">
+                <i class="fa-solid fa-crown"></i> VIP Otaku
+              </div>
+            </div>
+            <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Saved in Watchlist</div>
+              <div style="font-size: 1.05rem; font-weight: 800; color: var(--accent-cyan); margin-top: 0.25rem;" id="overviewWatchlistCount">
+                0 Anime Titles
+              </div>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-secondary); font-size: 0.88rem;">Username</span>
+              <strong style="color: #fff;" id="overviewUsername">Otaku</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-secondary); font-size: 0.88rem;">Email Address</span>
+              <strong style="color: #fff;" id="overviewEmail">otaku@aniadda.me</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-secondary); font-size: 0.88rem;">Primary Audio Dub</span>
+              <strong style="color: #f97316;" id="overviewLanguage">Hindi Dubbed</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+              <span style="color: var(--text-secondary); font-size: 0.88rem;">Streaming Quality</span>
+              <strong style="color: #10b981;">1080p Ultra HD</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn-detail" id="btnGoToManageProfile" style="width: 100%; justify-content: center;">
+            <i class="fa-solid fa-user-pen"></i> Edit Profile Information
+          </button>
+        </div>
+
+        <!-- 2. Manage Profile Pane -->
+        <div id="paneProfileManage" style="display: none;">
+          <form id="editProfileForm" onsubmit="event.preventDefault(); window.saveUserProfileChanges();">
+            <div class="form-group">
+              <label class="form-label" for="editUsernameInput">Display Name</label>
+              <input type="text" id="editUsernameInput" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editEmailInput">Email Address</label>
+              <input type="email" id="editEmailInput" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editLangSelect">Preferred Audio Dub Language</label>
+              <select id="editLangSelect" class="form-input">
+                <option value="Hindi">Hindi Dubbed (हिंदी)</option>
+                <option value="Telugu">Telugu Dubbed (తెలుగు)</option>
+                <option value="Tamil">Tamil Dubbed (தமிழ்)</option>
+                <option value="Malayalam">Malayalam Dubbed (മലയാളം)</option>
+                <option value="Bengali">Bengali Dubbed (বাংলা)</option>
+                <option value="Multi-Audio">Multi-Audio / English</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-watch-now" style="width: 100%; justify-content: center; margin-top: 1.25rem;">
+              <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+            </button>
+          </form>
+        </div>
+
+        <!-- 3. Settings Pane -->
+        <div id="paneProfileSettings" style="display: none;">
+          <form id="settingsForm" onsubmit="event.preventDefault(); window.saveUserSettings();">
+            <div class="form-group">
+              <label class="form-label" for="settingDefaultServer">Default Streaming Server</label>
+              <select id="settingDefaultServer" class="form-input">
+                <option value="Abyss (Primary HD)" selected>Abyss (Primary HD - Recommended)</option>
+                <option value="SRuby (Fast)">SRuby (Fast Mirror)</option>
+                <option value="Vidara">Vidara (Stream)</option>
+                <option value="VMoly">VMoly (Cloud)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingDefaultQuality">Default Playback Quality</label>
+              <select id="settingDefaultQuality" class="form-input">
+                <option value="1080p" selected>1080p FHD (High Quality)</option>
+                <option value="720p">720p HD (Balanced)</option>
+                <option value="480p">480p SD (Data Saver)</option>
+              </select>
+            </div>
+            <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.25rem;">
+              <label style="display: flex; align-items: center; justify-content: space-between; cursor: pointer; margin-bottom: 0.75rem;">
+                <span style="font-size: 0.88rem; color: #fff;">Auto-play Next Episode</span>
+                <input type="checkbox" checked id="settingAutoplay" style="accent-color: var(--accent-cyan); width: 18px; height: 18px;">
+              </label>
+              <label style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                <span style="font-size: 0.88rem; color: #fff;">New Dubbed Episode Alerts</span>
+                <input type="checkbox" checked id="settingAlerts" style="accent-color: var(--accent-cyan); width: 18px; height: 18px;">
+              </label>
+            </div>
+            <button type="submit" class="btn-watch-now" style="width: 100%; justify-content: center;">
+              <i class="fa-solid fa-check"></i> Apply Settings
+            </button>
+          </form>
+        </div>
+
+        <!-- 4. All Users Database Pane -->
+        <div id="paneProfileUsers" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div>
+              <h4 style="color: #fff; font-size: 1rem; font-weight: 800;">Registered Users in Backend Database</h4>
+              <p style="font-size: 0.78rem; color: var(--text-secondary);">Stored persistently in SQLite (aniadda_users.db)</p>
+            </div>
+            <button type="button" class="btn-detail" id="btnRefreshDbUsers" style="font-size: 0.78rem; padding: 0.4rem 0.8rem;">
+              <i class="fa-solid fa-arrows-rotate"></i> Refresh
+            </button>
+          </div>
+          <div id="allUsersTableContainer" style="max-height: 320px; overflow-y: auto;">
+            <div style="text-align: center; padding: 2rem; color: var(--text-muted);">Loading user records from database...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Load Seed Data and Main Application Logic -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Optional Ads (Disabled for clean ad-free mobile experience)
+  <script data-cfasync="false" src="https://bauval.org/14/1ae9126934f39f40a6365a7551917a25"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/97dfd8dfba8ebddc35ad38421b2c3330"></script>
+  -->
+</body>
+</html>
